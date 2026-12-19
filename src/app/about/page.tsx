@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ImagePlaceholder from "@/components/ImagePlaceholder";
 
 export const metadata: Metadata = {
   title: "About | chavacodes4u",
-  description: "About Edna — builder, creator, and hopeful founder.",
+  description: "Meet Edna, founder of ChavaCodes4U and independent website developer.",
 };
 
 const credentials = [
-  "AI Mastery Certificate Program",
+  "Web development with React and Next.js",
+  "Got Junk business website project",
+  "Creator of My Stax Planner",
   "Founder of Violets & Vibes",
   "Creator of MyFormsVault",
   "AI prompts, content planning, and visual direction",
@@ -31,18 +32,14 @@ export default function About() {
           <div className="space-y-4">
             <h2 className="font-semibold text-gray-900">Who I am</h2>
             <p className="text-gray-600 leading-relaxed">
-              I&apos;m a builder, creator, and hopeful founder learning how to turn ideas
-              into useful digital projects. I believe good ideas deserve to be understood
-              — and I&apos;ve built my skills around making that happen.
+              I&apos;m an independent website developer and the founder of ChavaCodes4U. I build websites and digital products that turn everyday ideas into practical tools and online experiences.
             </p>
           </div>
 
           <div className="space-y-4">
             <h2 className="font-semibold text-gray-900">What I do</h2>
             <p className="text-gray-600 leading-relaxed">
-              I create AI-assisted content, prompts, website messaging, and launch
-              materials for small brands, creators, and purpose-driven projects.
-              Everything I make is designed to be clear, honest, and actually usable.
+              I build mobile-friendly websites, improve existing sites, and help businesses communicate what they do. I also offer content, prompts, and launch materials when a project needs creative support.
             </p>
           </div>
 
@@ -56,7 +53,7 @@ export default function About() {
           </div>
 
           <div className="space-y-4">
-            <h2 className="font-semibold text-gray-900">Credibility</h2>
+            <h2 className="font-semibold text-gray-900">Projects & skills</h2>
             <ul className="space-y-2.5">
               {credentials.map((c) => (
                 <li key={c} className="flex items-start gap-2.5 text-sm text-gray-600">
@@ -68,9 +65,10 @@ export default function About() {
           </div>
         </div>
 
-        {/* Right: photo placeholder */}
-        <div className="space-y-4">
-          <ImagePlaceholder label="Photo coming soon" />
+        <div className="rounded-3xl bg-indigo-50 border border-indigo-100 p-8 space-y-4">
+          <h2 className="text-xl font-bold text-indigo-950">See what I build</h2>
+          <p className="text-slate-700 leading-relaxed">Explore my business website project, founder projects, and creative samples to get a feel for my approach.</p>
+          <Link href="/work" className="inline-block text-indigo-700 font-semibold hover:underline">Explore my portfolio →</Link>
         </div>
       </div>
 

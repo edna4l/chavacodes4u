@@ -7,7 +7,7 @@ const links = [
   { label: "Work", href: "/work" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
-  { label: "Start Here", href: "/contact" },
+  { label: "Request a quote", href: "/contact" },
 ];
 
 export default function Nav() {
@@ -29,7 +29,7 @@ export default function Nav() {
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors"
+              className={l.href === "/contact" ? "text-sm font-semibold bg-indigo-700 text-white rounded-xl px-4 py-2.5 hover:bg-indigo-800" : "text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors"}
             >
               {l.label}
             </Link>
@@ -42,6 +42,7 @@ export default function Nav() {
           className="sm:hidden flex flex-col gap-1.5 p-2 -mr-2"
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
           <span className={`block w-6 h-0.5 bg-gray-700 transition-transform origin-center ${open ? "rotate-45 translate-y-2" : ""}`} />
           <span className={`block w-6 h-0.5 bg-gray-700 transition-opacity ${open ? "opacity-0" : ""}`} />

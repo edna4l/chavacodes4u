@@ -3,7 +3,7 @@ import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact | chavacodes4u",
-  description: "Get in touch — let's talk about your project.",
+  description: "Request a website or creative service quote from ChavaCodes4U.",
 };
 
 const socials = [
@@ -23,10 +23,9 @@ export default function Contact() {
             <p className="text-xs font-semibold tracking-widest text-indigo-500 uppercase">
               Let&apos;s Talk
             </p>
-            <h1 className="text-4xl font-bold text-gray-900">Tell Me What You&apos;re Building</h1>
+            <h1 className="text-4xl font-bold text-gray-900">Let&apos;s talk about your project.</h1>
             <p className="text-gray-600 text-lg leading-relaxed">
-              Need help with content, prompts, launch messaging, or making your idea look
-              real? Tell me what you&apos;re working on and I&apos;ll get back to you.
+              Need a website built, refreshed, or fixed? Tell me what you need and I&apos;ll help you choose a starting point. Creative and launch support is available too.
             </p>
           </div>
 
@@ -56,7 +55,7 @@ export default function Contact() {
         </div>
 
         {/* Right: form */}
-        <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-8">
+        <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-5 sm:p-8">
           <ContactForm />
         </div>
       </div>

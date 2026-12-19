@@ -20,7 +20,7 @@ export default function Footer() {
               chava<span className="text-indigo-600">codes4u</span>
             </Link>
             <p className="text-sm text-gray-400">
-              AI content, prompts & website support for small brands.
+              Independent web design, development & creative support.
             </p>
           </div>
           <div className="flex flex-wrap gap-5">

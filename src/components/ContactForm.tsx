@@ -1,12 +1,14 @@
 "use client";
 
 import { useForm, ValidationError } from "@formspree/react";
+import { projectTypes } from "@/data/services";
 
 const budgetOptions = [
-  "Under $50",
-  "$50–$100",
-  "$100–$250",
-  "$250+",
+  "Under $100",
+  "$100–$349",
+  "$350–$599",
+  "$600–$999",
+  "$1,000+",
   "Not sure yet",
 ];
 
@@ -26,8 +28,8 @@ export default function ContactForm() {
   if (state.succeeded) {
     return (
       <div className="text-center py-12 space-y-3">
-        <p className="text-2xl font-bold text-gray-900">Message sent!</p>
-        <p className="text-gray-500 text-sm">I&apos;ll get back to you within 1–2 business days.</p>
+        <p className="text-2xl font-bold text-gray-900">Inquiry sent!</p>
+        <p className="text-gray-500 text-sm">Thanks for reaching out. I typically reply within 1–2 business days.</p>
       </div>
     );
   }
@@ -51,8 +53,20 @@ export default function ContactForm() {
       </div>
 
       <div>
+        <label htmlFor="service" className="block text-sm font-medium text-gray-700 mb-1">What service do you need?</label>
+        <select id="service" name="service" className={fieldClass} required defaultValue="">
+          <option value="" disabled>Choose a service</option>
+          {projectTypes.map((type) => <option key={type} value={type}>{type}</option>)}
+        </select>
+        <ValidationError field="service" prefix="Service" errors={state.errors} className="text-xs text-red-600 mt-1" />
+      </div>
+      <div>
+        <label htmlFor="website" className="block text-sm font-medium text-gray-700 mb-1">Existing website (optional)</label>
+        <input id="website" name="website" type="text" placeholder="Your current website address" className={fieldClass} />
+      </div>
+      <div>
         <label htmlFor="need" className="block text-sm font-medium text-gray-700 mb-1">
-          What are you building or trying to create?
+          Tell me about your project
         </label>
         <textarea
           id="need"
@@ -90,12 +104,14 @@ export default function ContactForm() {
         </div>
       </div>
 
+      <ValidationError errors={state.errors} className="text-sm text-red-700" />
+      <p className="text-xs text-gray-600">This is a project inquiry, not a purchase. Please do not include passwords or sensitive information.</p>
       <button
         type="submit"
         disabled={state.submitting}
         className="w-full py-3 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {state.submitting ? "Sending…" : "Send My Idea"}
+        {state.submitting ? "Sending…" : "Request a quote"}
       </button>
     </form>
   );

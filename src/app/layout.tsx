@@ -11,14 +11,14 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "chavacodes4u — AI Content, Prompts & Website Support",
+  title: "ChavaCodes4U — Web Design & Development for Small Businesses",
   description:
-    "Edna helps creators, small businesses, and purpose-driven projects turn messy ideas into social posts, AI visuals, landing pages, and launch content.",
+    "Independent website design, development, and website fixes for small businesses, creators, and founders. Request a quote from Edna.",
   metadataBase: new URL("https://chavacodes4u.com"),
   openGraph: {
-    title: "chavacodes4u — AI Content, Prompts & Website Support",
+    title: "ChavaCodes4U — Web Design & Development for Small Businesses",
     description:
-      "AI content, prompting, and website support for small brands with big ideas.",
+      "Mobile-friendly websites, website fixes, and creative support with straightforward pricing.",
     url: "https://chavacodes4u.com",
   },
 };

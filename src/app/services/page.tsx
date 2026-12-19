@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import WebPackages from "@/components/WebPackages";
 
 export const metadata: Metadata = {
   title: "Services | chavacodes4u",
-  description: "Starter offers for AI content, prompts, landing pages, and brand launch materials.",
+  description: "Website fixes, one-page sites, small business websites, and creative support with transparent starting prices.",
 };
 
 const services = [
@@ -58,14 +59,17 @@ export default function Services() {
     <div className="max-w-5xl mx-auto px-6 py-24">
       <div className="space-y-3 mb-16">
         <p className="text-xs font-semibold tracking-widest text-indigo-500 uppercase">
-          Starter Offers
+          Website & creative services
         </p>
         <h1 className="text-4xl font-bold text-gray-900">Services</h1>
         <p className="text-gray-500 text-lg max-w-xl">
-          Simple, affordable packages for small brands, creators, and purpose-driven projects.
+          Choose a website package or add creative help to your project. All work starts with a clear scope and quote.
         </p>
       </div>
 
+      <section aria-label="Website packages" className="mb-20"><WebPackages /></section>
+      <h2 className="text-3xl font-bold text-gray-900 mb-3">Creative & launch support</h2>
+      <p className="text-gray-600 max-w-xl mb-8">Content, prompts, and messaging to help your brand make a strong first impression.</p>
       <div className="grid sm:grid-cols-2 gap-6 mb-12">
         {services.map((s) => (
           <div
