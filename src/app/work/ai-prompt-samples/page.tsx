@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import ProjectScreenshot from "@/components/ProjectScreenshot";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 
 export const metadata: Metadata = {
@@ -46,13 +46,7 @@ export default function AiPromptSamples() {
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-gray-900">Generated Results</h2>
         <div className="rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
-          <Image
-            src="/work/image-prompt-samples.png"
-            alt="AI-generated results: van-life lifestyle, Violets & Vibes community visual, animal rescue appeal"
-            width={1200}
-            height={800}
-            className="w-full h-auto"
-          />
+          <ProjectScreenshot src="/work/image-prompt-samples.png" alt="AI-generated visual examples: van-life, community, and animal rescue concepts" wide />
         </div>
       </section>
 

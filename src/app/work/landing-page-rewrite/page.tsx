@@ -17,7 +17,7 @@ const rewrites = [
     context: "Animal rescue donation page",
     before: "Please donate to help animals in need. Every dollar counts.",
     after: "Right now, 47 animals at this shelter are one week away from running out of options. Your $20 changes that.",
-    note: "Specificity creates urgency. Vague appeals don't move people — real numbers do.",
+    note: "Illustrative figures only. For a real campaign, verify the shelter’s actual needs, numbers and impact of a donation.",
   },
   {
     context: "Freelancer / service provider",
@@ -46,7 +46,7 @@ export default function LandingPageRewrite() {
           Most people write about themselves when they should be writing about their
           reader. Good landing page copy leads with the problem, earns attention
           before asking for anything, and gives someone a clear reason to take the
-          next step. These before-and-afters show that transformation.
+          next step. These fictional before-and-after examples demonstrate that approach; they are not measured client results.
         </p>
       </section>
 

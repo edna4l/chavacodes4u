@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { quoteHref } from "@/data/services";
 import WebPackages from "@/components/WebPackages";
 
 export const metadata: Metadata = {
@@ -56,25 +57,25 @@ const services = [
 
 export default function Services() {
   return (
-    <div className="max-w-5xl mx-auto px-6 py-24">
-      <div className="space-y-3 mb-16">
-        <p className="text-xs font-semibold tracking-widest text-indigo-500 uppercase">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+      <div className="space-y-3 mb-8 sm:mb-12">
+        <p className="text-xs font-semibold tracking-widest text-indigo-700 uppercase">
           Website & creative services
         </p>
-        <h1 className="text-4xl font-bold text-gray-900">Services</h1>
-        <p className="text-gray-500 text-lg max-w-xl">
+        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-gray-900">Services</h1>
+        <p className="text-slate-600 text-lg max-w-xl">
           Choose a website package or add creative help to your project. All work starts with a clear scope and quote.
         </p>
       </div>
 
-      <section aria-label="Website packages" className="mb-20"><WebPackages /></section>
+      <section aria-label="Website packages" className="mb-12 sm:mb-16"><WebPackages /></section>
       <h2 className="text-3xl font-bold text-gray-900 mb-3">Creative & launch support</h2>
       <p className="text-gray-600 max-w-xl mb-8">Content, prompts, and messaging to help your brand make a strong first impression.</p>
       <div className="grid sm:grid-cols-2 gap-6 mb-12">
         {services.map((s) => (
           <div
             key={s.name}
-            className="p-8 rounded-2xl border border-gray-100 bg-white space-y-5 hover:border-indigo-200 hover:shadow-sm transition-all"
+            className="p-5 sm:p-8 rounded-2xl border border-gray-100 bg-white space-y-5 hover:border-indigo-200 hover:shadow-sm transition-all"
           >
             <div className="space-y-1">
               <h2 className="font-bold text-gray-900 text-xl">{s.name}</h2>
@@ -89,10 +90,11 @@ export default function Services() {
               ))}
             </ul>
             <div className="pt-2 border-t border-gray-100">
-              <p className="text-xs text-gray-400">
+              <p className="text-sm text-slate-600">
                 <strong className="text-gray-500">Best for:</strong> {s.best}
               </p>
             </div>
+            <Link href={quoteHref(s.name)} className="inline-flex rounded-xl border border-indigo-200 px-4 py-3 text-sm font-semibold text-indigo-800 hover:bg-indigo-50">Request a quote</Link>
           </div>
         ))}
       </div>
@@ -105,7 +107,7 @@ export default function Services() {
           Tell me what you&apos;re working on and I&apos;ll recommend the best starting point.
         </p>
         <Link
-          href="/contact"
+          href={quoteHref("Not sure yet") }
           className="inline-flex items-center px-6 py-3 rounded-full bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition-colors"
         >
           Get in Touch

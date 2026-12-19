@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import ProjectScreenshot from "@/components/ProjectScreenshot";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 
 export const metadata: Metadata = {
@@ -72,30 +72,8 @@ export default function MyFormsVault() {
       {/* Screenshots */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-gray-900">Screenshots</h2>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div className="rounded-2xl overflow-hidden border border-indigo-100 shadow-sm h-80">
-            <Image
-              src="/work/myformsvault-landing.png"
-              alt="MyFormsVault landing page hero"
-              width={600}
-              height={900}
-              className="w-full h-full object-cover object-top"
-            />
-          </div>
-          <div className="rounded-2xl overflow-hidden border border-indigo-100 shadow-sm h-80 bg-slate-100 flex items-center justify-center p-6">
-            <Image
-              src="/work/myformsvault-extension.png"
-              alt="MyFormsVault Chrome extension popup"
-              width={500}
-              height={380}
-              className="w-full h-auto object-contain drop-shadow-xl"
-            />
-          </div>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-4 text-xs text-gray-400 text-center">
-          <span>Live landing page — myformsvault.com</span>
-          <span>Chrome extension popup — household autofill</span>
-        </div>
+        <div className="rounded-2xl overflow-hidden border border-indigo-100"><ProjectScreenshot src="/work/myformsvault-landing.png" alt="MyFormsVault landing page" wide /></div>
+        <p className="text-sm text-slate-600">MyFormsVault landing page.</p>
       </section>
 
       {/* Tools */}

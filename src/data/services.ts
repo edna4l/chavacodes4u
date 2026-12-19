@@ -6,4 +6,14 @@ export const webPackages = [
 
 export const webTerms = "Starting prices in USD. Final quotes depend on scope, existing code, and content readiness. Domain names, hosting, paid third-party services, ongoing maintenance, and complex integrations are quoted separately. You approve the scope and price before work begins.";
 
-export const projectTypes = [...webPackages.map((p) => p.name), "Website redesign or other web project", "AI content or creative support", "Not sure yet"];
+export const creativeServiceNames = ["Content Starter Pack", "Landing Page Review", "AI Visual Prompt Pack", "Launch Mini-Kit"];
+
+export const projectTypes = [...webPackages.map((p) => p.name), ...creativeServiceNames, "Website redesign or other web project", "AI content or creative support", "Not sure yet"];
+
+export function quoteHref(service: string) {
+  return "/contact?service=" + encodeURIComponent(service);
+}
+
+export function validService(value: string | string[] | undefined) {
+  return typeof value === "string" && projectTypes.includes(value) ? value : "";
+}

@@ -9,8 +9,8 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-100 py-10 mt-24">
-      <div className="max-w-5xl mx-auto px-6">
+    <footer className="border-t border-indigo-100 bg-slate-50 py-8 sm:py-10 mt-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-1">
             <Link
@@ -19,7 +19,7 @@ export default function Footer() {
             >
               chava<span className="text-indigo-600">codes4u</span>
             </Link>
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-slate-600">
               Independent web design, development & creative support.
             </p>
           </div>
@@ -30,14 +30,14 @@ export default function Footer() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-gray-400 hover:text-indigo-600 transition-colors"
+                className="text-sm text-slate-600 hover:text-indigo-600 transition-colors"
               >
                 {s.label}
               </a>
             ))}
           </div>
         </div>
-        <p className="mt-8 text-xs text-gray-400">
+        <p className="mt-8 text-xs text-slate-600">
           © {new Date().getFullYear()} chavacodes4u. All rights reserved.
         </p>
       </div>

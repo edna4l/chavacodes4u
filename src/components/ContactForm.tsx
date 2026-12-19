@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
 import { useForm, ValidationError } from "@formspree/react";
 import { projectTypes } from "@/data/services";
 
@@ -19,29 +20,39 @@ const timelineOptions = [
   "Flexible",
 ];
 
-export default function ContactForm() {
+export default function ContactForm({ initialService = "" }: { initialService?: string }) {
   const [state, handleSubmit] = useForm("mnjrkjll");
+  const [networkError, setNetworkError] = useState(false);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setNetworkError(false);
+    try {
+      await handleSubmit(event);
+    } catch {
+      setNetworkError(true);
+    }
+  }
 
   const fieldClass =
     "w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition bg-white";
 
   if (state.succeeded) {
     return (
-      <div className="text-center py-12 space-y-3">
-        <p className="text-2xl font-bold text-gray-900">Inquiry sent!</p>
-        <p className="text-gray-500 text-sm">Thanks for reaching out. I typically reply within 1–2 business days.</p>
+      <div className="text-center py-12 space-y-3" role="status" aria-live="polite">
+        <p className="text-2xl font-bold text-gray-900">Inquiry submitted!</p>
+        <p className="text-gray-500 text-sm">Your request was accepted by the form service. I typically reply within 1–2 business days. If you do not hear back, please reach out through one of my social links.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={submit} className="space-y-5">
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
           Name
         </label>
         <input id="name" name="name" type="text" required placeholder="Your name" className={fieldClass} />
-        <ValidationError field="name" prefix="Name" errors={state.errors} className="text-xs text-red-500 mt-1" />
+        <ValidationError field="name" prefix="Name" errors={state.errors} className="text-xs text-red-700 mt-1" />
       </div>
 
       <div>
@@ -49,16 +60,16 @@ export default function ContactForm() {
           Email
         </label>
         <input id="email" name="email" type="email" required placeholder="you@example.com" className={fieldClass} />
-        <ValidationError field="email" prefix="Email" errors={state.errors} className="text-xs text-red-500 mt-1" />
+        <ValidationError field="email" prefix="Email" errors={state.errors} className="text-xs text-red-700 mt-1" />
       </div>
 
       <div>
         <label htmlFor="service" className="block text-sm font-medium text-gray-700 mb-1">What service do you need?</label>
-        <select id="service" name="service" className={fieldClass} required defaultValue="">
+        <select id="service" name="service" className={fieldClass} required defaultValue={initialService}>
           <option value="" disabled>Choose a service</option>
           {projectTypes.map((type) => <option key={type} value={type}>{type}</option>)}
         </select>
-        <ValidationError field="service" prefix="Service" errors={state.errors} className="text-xs text-red-600 mt-1" />
+        <ValidationError field="service" prefix="Service" errors={state.errors} className="text-xs text-red-700 mt-1" />
       </div>
       <div>
         <label htmlFor="website" className="block text-sm font-medium text-gray-700 mb-1">Existing website (optional)</label>
@@ -76,7 +87,7 @@ export default function ContactForm() {
           placeholder="Tell me about your project, idea, or what you're trying to create..."
           className={`${fieldClass} resize-none`}
         />
-        <ValidationError field="need" prefix="Message" errors={state.errors} className="text-xs text-red-500 mt-1" />
+        <ValidationError field="need" prefix="Message" errors={state.errors} className="text-xs text-red-700 mt-1" />
       </div>
 
       <div className="grid sm:grid-cols-2 gap-5">
@@ -104,7 +115,7 @@ export default function ContactForm() {
         </div>
       </div>
 
-      <ValidationError errors={state.errors} className="text-sm text-red-700" />
+      <div role="alert">{networkError && <p className="text-sm text-red-700">Could not confirm submission. Please check your connection and try again, or reach out using a social link.</p>}<ValidationError errors={state.errors} className="text-sm text-red-700" /></div>
       <p className="text-xs text-gray-600">This is a project inquiry, not a purchase. Please do not include passwords or sensitive information.</p>
       <button
         type="submit"

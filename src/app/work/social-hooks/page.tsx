@@ -58,7 +58,7 @@ export default function SocialHooks() {
           A hook is the first line — the sentence that decides whether someone keeps
           scrolling or stops. Writing good hooks means understanding the audience,
           the platform, and the emotional trigger that makes something feel worth
-          clicking. These samples show range across different niches.
+          clicking. These illustrative samples show range across different niches; numbers and outcomes are examples, not verified campaign results.
         </p>
       </section>
 

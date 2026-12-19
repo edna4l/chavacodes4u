@@ -15,10 +15,10 @@ export default function Nav() {
 
   return (
     <header className="border-b border-gray-100 bg-white/90 backdrop-blur-sm sticky top-0 z-40">
-      <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
         <Link
           href="/"
-          className="font-bold text-lg tracking-tight text-gray-900 hover:text-indigo-600 transition-colors"
+          className="font-bold text-xl tracking-tight text-gray-900 hover:text-indigo-600 transition-colors"
         >
           chava<span className="text-indigo-600">codes4u</span>
         </Link>
@@ -43,6 +43,7 @@ export default function Nav() {
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
           aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
           <span className={`block w-6 h-0.5 bg-gray-700 transition-transform origin-center ${open ? "rotate-45 translate-y-2" : ""}`} />
           <span className={`block w-6 h-0.5 bg-gray-700 transition-opacity ${open ? "opacity-0" : ""}`} />
@@ -52,7 +53,7 @@ export default function Nav() {
 
       {/* Mobile menu drawer */}
       {open && (
-        <nav className="sm:hidden border-t border-gray-100 bg-white px-6 py-4 flex flex-col gap-4">
+        <nav id="mobile-navigation" className="sm:hidden border-t border-gray-100 bg-white px-6 py-4 flex flex-col gap-4">
           {links.map((l) => (
             <Link
               key={l.href}

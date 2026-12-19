@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { validService } from "@/data/services";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
@@ -13,14 +14,15 @@ const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/edna-chavarria-chavacodes4u/" },
 ];
 
-export default function Contact() {
+export default async function Contact({ searchParams }: { searchParams: Promise<{ service?: string | string[] }> }) {
+  const initialService = validService((await searchParams).service);
   return (
-    <div className="max-w-5xl mx-auto px-6 py-24">
-      <div className="grid lg:grid-cols-2 gap-16 items-start">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+      <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
         {/* Left: text */}
         <div className="space-y-8">
           <div className="space-y-3">
-            <p className="text-xs font-semibold tracking-widest text-indigo-500 uppercase">
+            <p className="text-xs font-semibold tracking-widest text-indigo-700 uppercase">
               Let&apos;s Talk
             </p>
             <h1 className="text-4xl font-bold text-gray-900">Let&apos;s talk about your project.</h1>
@@ -56,7 +58,7 @@ export default function Contact() {
 
         {/* Right: form */}
         <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-5 sm:p-8">
-          <ContactForm />
+          <ContactForm key={initialService} initialService={initialService} />
         </div>
       </div>
     </div>

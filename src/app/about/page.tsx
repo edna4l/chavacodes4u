@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FounderProfile from "@/components/FounderProfile";
 
 export const metadata: Metadata = {
   title: "About | chavacodes4u",
@@ -18,15 +19,16 @@ const credentials = [
 
 export default function About() {
   return (
-    <div className="max-w-4xl mx-auto px-6 py-24">
-      <div className="space-y-2 mb-16">
-        <p className="text-xs font-semibold tracking-widest text-indigo-500 uppercase">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+      <div className="space-y-2 mb-8 sm:mb-12">
+        <p className="text-xs font-semibold tracking-widest text-indigo-700 uppercase">
           About Me
         </p>
-        <h1 className="text-4xl font-bold text-gray-900">Hi, I&apos;m Edna.</h1>
+        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-gray-900">Hi, I&apos;m Edna.</h1>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-12 items-start">
+      <div className="mb-12"><FounderProfile showAboutLink={false} /></div>
+      <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
         {/* Left: text */}
         <div className="space-y-8">
           <div className="space-y-4">
@@ -73,7 +75,7 @@ export default function About() {
       </div>
 
       {/* CTA */}
-      <div className="mt-20 pt-12 border-t border-gray-100 text-center space-y-4">
+      <div className="mt-12 pt-10 border-t border-gray-100 text-center space-y-4">
         <p className="text-xl font-semibold text-gray-900">
           Want to work together?
         </p>

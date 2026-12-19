@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ProjectScreenshot from "@/components/ProjectScreenshot";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 
 export const metadata: Metadata = {
@@ -105,13 +106,13 @@ export default function GotJunkWebsite() {
           Got Junk is a live, in-production site handling real customer requests today — not a
           concept or a mockup. These are actual screenshots of the deployed site.
         </p>
-        <div className="grid sm:grid-cols-2 gap-6">
+        <div className="grid sm:grid-cols-2 gap-6 items-start">
           {proofCards.map((card) => (
             <div
               key={card.label}
               className="rounded-2xl border border-gray-100 overflow-hidden hover:border-indigo-200 hover:shadow-sm transition-all"
             >
-              <img src={card.image} alt={card.label} className="w-full object-cover" />
+              <ProjectScreenshot src={card.image} alt={card.label} />
               <div className="p-5 space-y-3">
                 <p className="text-xs font-semibold tracking-widest text-indigo-500 uppercase">
                   {card.label}
