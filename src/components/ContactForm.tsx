@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useForm, ValidationError } from "@formspree/react";
+import { trackEvent } from "@/lib/analytics";
 import { projectTypes } from "@/data/services";
 
 const budgetOptions = [
@@ -23,8 +24,25 @@ const timelineOptions = [
 export default function ContactForm({ initialService = "" }: { initialService?: string }) {
   const [state, handleSubmit] = useForm("mnjrkjll");
   const [networkError, setNetworkError] = useState(false);
+  const started = useRef(false);
+  const accepted = useRef(false);
+  function markStarted() {
+    if (!started.current) {
+      started.current = true;
+      trackEvent("form_start");
+    }
+  }
+  useEffect(() => {
+    if (state.succeeded && !accepted.current) {
+      accepted.current = true;
+      trackEvent("form_accepted");
+    }
+  }, [state.succeeded]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (state.submitting || state.succeeded) return;
+    markStarted();
+    trackEvent("form_submit_attempt");
     setNetworkError(false);
     try {
       await handleSubmit(event);
@@ -34,7 +52,7 @@ export default function ContactForm({ initialService = "" }: { initialService?: 
   }
 
   const fieldClass =
-    "w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition bg-white";
+    "w-full px-4 py-2.5 rounded-xl border border-gray-300 text-base text-gray-900 sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition bg-white";
 
   if (state.succeeded) {
     return (
@@ -46,7 +64,7 @@ export default function ContactForm({ initialService = "" }: { initialService?: 
   }
 
   return (
-    <form onSubmit={submit} className="space-y-5">
+    <form onSubmit={submit} onChange={markStarted} className="space-y-5">
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
           Name
@@ -93,7 +111,7 @@ export default function ContactForm({ initialService = "" }: { initialService?: 
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="budget" className="block text-sm font-medium text-gray-700 mb-1">
-            Budget range
+            Budget range (optional)
           </label>
           <select id="budget" name="budget" className={fieldClass}>
             <option value="">Select a range</option>
@@ -104,7 +122,7 @@ export default function ContactForm({ initialService = "" }: { initialService?: 
         </div>
         <div>
           <label htmlFor="timeline" className="block text-sm font-medium text-gray-700 mb-1">
-            Timeline
+            Timeline (optional)
           </label>
           <select id="timeline" name="timeline" className={fieldClass}>
             <option value="">Select a timeline</option>
@@ -116,7 +134,7 @@ export default function ContactForm({ initialService = "" }: { initialService?: 
       </div>
 
       <div role="alert">{networkError && <p className="text-sm text-red-700">Could not confirm submission. Please check your connection and try again, or reach out using a social link.</p>}<ValidationError errors={state.errors} className="text-sm text-red-700" /></div>
-      <p className="text-xs text-gray-600">This is a project inquiry, not a purchase. Please do not include passwords or sensitive information.</p>
+      <p className="text-xs text-gray-600">No payment or commitment is required to request a quote. Please do not include passwords or sensitive information.</p>
       <button
         type="submit"
         disabled={state.submitting}

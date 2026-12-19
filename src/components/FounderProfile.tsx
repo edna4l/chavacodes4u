@@ -1,10 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function FounderProfile({ showAboutLink = true }: { showAboutLink?: boolean }) {
   return (
     <div className="rounded-3xl overflow-hidden grid md:grid-cols-[1fr_1.5fr] bg-indigo-950 text-white">
       <div className="bg-gradient-to-br from-indigo-800 to-violet-700 flex flex-col items-start justify-center gap-5 p-7 sm:p-10">
-        <div aria-hidden="true" className="flex size-20 items-center justify-center rounded-2xl border border-white/30 bg-white/10 text-3xl font-bold tracking-tight">E</div>
+        <Image src="/work/edna-founder.webp" alt="Edna, founder of ChavaCodes4U" width={768} height={960} sizes="(min-width: 768px) 260px, 220px" className="w-full max-w-[240px] aspect-[4/5] object-cover rounded-2xl border border-white/30 shadow-lg" />
         <div><p className="text-2xl font-bold">Edna</p><p className="mt-1 text-indigo-100">Founder &amp; independent developer</p></div>
       </div>
       <div className="p-7 sm:p-10 space-y-5">

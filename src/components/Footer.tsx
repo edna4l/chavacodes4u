@@ -37,8 +37,8 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <p className="mt-8 text-xs text-slate-600">
-          © {new Date().getFullYear()} chavacodes4u. All rights reserved.
+        <p className="mt-8 text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-2"><Link href="/privacy" className="underline hover:text-indigo-700">Website privacy</Link><span>
+          © {new Date().getFullYear()} chavacodes4u. All rights reserved.</span>
         </p>
       </div>
     </footer>

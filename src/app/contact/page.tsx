@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { validService } from "@/data/services";
 import ContactForm from "@/components/ContactForm";
 
@@ -27,10 +28,11 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
             </p>
             <h1 className="text-4xl font-bold text-gray-900">Let&apos;s talk about your project.</h1>
             <p className="text-gray-600 text-lg leading-relaxed">
-              Need a website built, refreshed, or fixed? Tell me what you need and I&apos;ll help you choose a starting point. Creative and launch support is available too.
+              Tell me what you want your website to do, or what is not working. I&apos;ll help you choose a starting point. You don&apos;t need a technical brief or a fixed budget to reach out.
             </p>
           </div>
 
+          <div className="space-y-2"><h2 className="font-semibold text-slate-900">What happens next?</h2><p className="text-slate-600 leading-relaxed">I review your message, ask any questions, and send you a clear scope and quote if the project is a fit. No obligation.</p><Link href="/services" className="text-sm font-semibold text-indigo-700 hover:underline">Compare service packages →</Link></div>
           <div className="space-y-3">
             <p className="text-sm font-semibold text-gray-700">Find me on</p>
             <div className="flex flex-wrap gap-3">

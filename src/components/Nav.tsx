@@ -18,7 +18,7 @@ export default function Nav() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
         <Link
           href="/"
-          className="font-bold text-xl tracking-tight text-gray-900 hover:text-indigo-600 transition-colors"
+          className="font-bold text-lg sm:text-xl tracking-tight text-gray-900 hover:text-indigo-600 transition-colors"
         >
           chava<span className="text-indigo-600">codes4u</span>
         </Link>
@@ -37,7 +37,7 @@ export default function Nav() {
         </nav>
 
         {/* Mobile hamburger */}
-        <button
+        <div className="flex items-center gap-2 sm:hidden"><Link href="/contact" onClick={() => setOpen(false)} className="rounded-lg bg-indigo-700 px-3 py-2.5 text-xs whitespace-nowrap font-semibold text-white">Get a quote</Link><button
           type="button"
           className="sm:hidden flex flex-col gap-1.5 p-2 -mr-2"
           onClick={() => setOpen((o) => !o)}
@@ -48,7 +48,7 @@ export default function Nav() {
           <span className={`block w-6 h-0.5 bg-gray-700 transition-transform origin-center ${open ? "rotate-45 translate-y-2" : ""}`} />
           <span className={`block w-6 h-0.5 bg-gray-700 transition-opacity ${open ? "opacity-0" : ""}`} />
           <span className={`block w-6 h-0.5 bg-gray-700 transition-transform origin-center ${open ? "-rotate-45 -translate-y-2" : ""}`} />
-        </button>
+        </button></div>
       </div>
 
       {/* Mobile menu drawer */}

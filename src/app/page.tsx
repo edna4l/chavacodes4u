@@ -4,6 +4,7 @@ import { work } from "@/data/work";
 import WebPackages from "@/components/WebPackages";
 import ProjectCard from "@/components/ProjectCard";
 import FounderProfile from "@/components/FounderProfile";
+import ServiceFAQ from "@/components/ServiceFAQ";
 
 const featured = work.filter((w) => w.featured && w.slug !== "got-junk-website");
 
@@ -17,12 +18,12 @@ export default function Home() {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-white">
               Your business deserves a <span className="text-violet-200">website that works.</span>
             </h1>
-            <p className="text-lg leading-relaxed text-indigo-100 max-w-xl">I build and improve mobile-friendly websites for small businesses, independent creators, and founders. Straightforward pricing, thoughtful design, and real help getting online.</p>
+            <p className="text-lg leading-relaxed text-indigo-100 max-w-xl">I help small businesses get found, look professional, and give customers an easy way to get in touch. Need a new website or just a fix? You can work directly with me, Edna.</p>
             <div className="flex flex-wrap gap-3">
               <Link href="/contact" className="rounded-xl bg-white px-6 py-3.5 font-semibold text-indigo-950 hover:bg-indigo-100">Get a quote</Link>
               <Link href="/work" className="rounded-xl border border-indigo-300 bg-white/10 px-6 py-3.5 font-semibold text-white hover:bg-white/20">See my work</Link>
             </div>
-            <p className="text-sm text-indigo-100">Website fixes from $99 · New websites from $349</p>
+            <p className="text-sm text-indigo-100">Website fixes from $99 · New websites from $349 · No-obligation quotes</p>
           </div>
           <Link href="/work/got-junk-website" className="block rounded-3xl bg-white p-3 shadow-xl shadow-indigo-950/40 border border-indigo-100 group">
             <div className="rounded-2xl overflow-hidden bg-slate-100">
@@ -43,7 +44,7 @@ export default function Home() {
             <p className="text-slate-600 leading-relaxed">From a quick repair to a complete small business site, choose the help you actually need.</p>
           </div>
           <WebPackages />
-          <Link href="/services" className="inline-block text-sm font-semibold text-indigo-700 hover:underline">See all services, including creative support →</Link>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3"><Link href="/services" className="inline-block text-sm font-semibold text-indigo-700 hover:underline">See all services, including creative support →</Link><Link href="/contact?service=Not%20sure%20yet" className="text-sm font-semibold text-indigo-700 hover:underline">Not sure what you need? Ask Edna →</Link></div>
         </section>
 
         <section className="py-12 sm:py-16 border-t border-slate-200 grid lg:grid-cols-2 gap-10 items-center">
@@ -73,6 +74,7 @@ export default function Home() {
         </section>
 
         <section className="mb-12"><FounderProfile /></section>
+        <section className="mb-12"><ServiceFAQ /></section>
       </div>
     </div>
   );

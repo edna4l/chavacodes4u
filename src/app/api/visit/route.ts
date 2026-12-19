@@ -1,37 +1,36 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { isPublicHost, publicReferrer } from "@/lib/analytics";
+import { isKnownVisitPath } from "@/lib/public-pages";
 
 export async function POST(req: NextRequest) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json({ ok: false, reason: "no key" });
+  const origin = req.headers.get("origin");
+  if (!origin || !["https://chavacodes4u.com", "https://www.chavacodes4u.com"].includes(origin) ||
+      !isPublicHost(req.nextUrl.hostname) || req.headers.get("sec-gpc") === "1" ||
+      req.headers.get("dnt") === "1") {
+    return NextResponse.json({ ok: false, reason: "ignored" }, { status: 403 });
   }
-
-  const resend = new Resend(apiKey);
-  const { page, referrer, userAgent } = await req.json();
-
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey || process.env.NEXT_PUBLIC_VISIT_EMAILS === "false") {
+    return NextResponse.json({ ok: false, reason: "disabled" });
+  }
+  let payload: { page?: unknown; referrer?: unknown };
+  try {
+    const raw = await req.text();
+    if (raw.length > 2048) return NextResponse.json({ ok: false }, { status: 413 });
+    payload = JSON.parse(raw);
+    if (!payload || !isKnownVisitPath(payload.page)) return NextResponse.json({ ok: false }, { status: 400 });
+  } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
   const time = new Date().toLocaleString("en-US", {
-    timeZone: "America/Chicago",
-    dateStyle: "medium",
-    timeStyle: "short",
+    timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short",
   });
-
-  await resend.emails.send({
-    from: "onboarding@resend.dev",
-    to: "chavacodes4u@gmail.com",
-    subject: `👀 Someone visited ${page} — chavacodes4u.com`,
-    html: `
-      <div style="font-family:sans-serif;max-width:480px;padding:24px;color:#111">
-        <h2 style="margin:0 0 16px;font-size:18px">New visit on chavacodes4u.com</h2>
-        <table style="width:100%;border-collapse:collapse;font-size:14px">
-          <tr><td style="padding:6px 0;color:#666;width:100px">Page</td><td style="padding:6px 0"><strong>${page}</strong></td></tr>
-          <tr><td style="padding:6px 0;color:#666">Time</td><td style="padding:6px 0">${time} CT</td></tr>
-          <tr><td style="padding:6px 0;color:#666">Referred from</td><td style="padding:6px 0">${referrer || "Direct / unknown"}</td></tr>
-          <tr><td style="padding:6px 0;color:#666">Device</td><td style="padding:6px 0;font-size:12px;color:#444">${userAgent}</td></tr>
-        </table>
-      </div>
-    `,
-  });
-
-  return NextResponse.json({ ok: true });
+  try {
+    const { error } = await new Resend(apiKey).emails.send({
+      from: "onboarding@resend.dev",
+      to: "chavacodes4u@gmail.com",
+      subject: `Page activity: ${payload.page} — chavacodes4u.com`,
+      text: `Page: ${payload.page}\nTime: ${time} PT\nReferring site: ${publicReferrer(payload.referrer) || "Direct / unknown"}\nThis is a page activity signal, not a unique or verified human visitor.`,
+    });
+    return NextResponse.json({ ok: !error }, { status: error ? 502 : 200 });
+  } catch { return NextResponse.json({ ok: false }, { status: 502 }); }
 }

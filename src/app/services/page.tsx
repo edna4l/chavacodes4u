@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { quoteHref } from "@/data/services";
 import WebPackages from "@/components/WebPackages";
+import ServiceFAQ from "@/components/ServiceFAQ";
 
 export const metadata: Metadata = {
   title: "Services | chavacodes4u",
@@ -99,6 +100,7 @@ export default function Services() {
         ))}
       </div>
 
+      <ServiceFAQ />
       <div className="rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50 p-8 text-center space-y-4">
         <p className="font-semibold text-gray-900 text-lg">
           Not sure which one fits?
