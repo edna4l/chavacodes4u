@@ -15,7 +15,7 @@ export default function Blog() {
       <div className="space-y-3 mb-16">
         <h1 className="text-4xl font-bold text-gray-900">Blog</h1>
         <p className="text-gray-500 text-lg">
-          Writing about web development, design, and what I'm learning.
+          Writing about web development, design, and what I&apos;m learning.
         </p>
       </div>
 

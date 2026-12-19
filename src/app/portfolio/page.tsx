@@ -11,7 +11,7 @@ export default function Portfolio() {
     <div className="max-w-5xl mx-auto px-6 py-24">
       <div className="space-y-3 mb-16">
         <h1 className="text-4xl font-bold text-gray-900">Portfolio</h1>
-        <p className="text-gray-500 text-lg">A collection of things I've built.</p>
+        <p className="text-gray-500 text-lg">A collection of things I&apos;ve built.</p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((p) => (

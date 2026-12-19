@@ -158,7 +158,7 @@ export default function GotJunkWebsite() {
         <h2 className="text-xl font-bold text-gray-900">What I Learned</h2>
         <p className="text-gray-600 leading-relaxed">
           Shipping is different from building. The form worked in every test I ran — but it
-          still failed silently in production because of a sender-domain restriction I hadn't
+          still failed silently in production because of a sender-domain restriction I hadn&apos;t
           hit locally, and the site still showed a false success message when it did. That
           taught me to treat &quot;does it work&quot; and &quot;does it tell the truth when it
           doesn&apos;t&quot; as two separate requirements, and to build a way to find out about
