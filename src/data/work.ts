@@ -47,7 +47,7 @@ export const work: WorkItem[] = [
     label: "Progressive Web App · Offline-first · Product Design",
     summary: "An original, customizable digital planner with local data recovery, offline use, and user-approved updates.",
     featured: true,
-    image: "/work/my-stax-icon.png", imageAlt: "My Stax Planner app icon", status: "Release candidate",
+    image: "/work/my-stax/board.webp", imageAlt: "My Stax Planner Board with colorful cards and stacks", status: "Release candidate",
     tags: ["React", "PWA", "Offline-first", "Device testing"],
   },
   {
