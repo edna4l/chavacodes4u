@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_ORIGIN } from "@/lib/seo";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
@@ -16,13 +17,7 @@ export const metadata: Metadata = {
   description:
     "Independent website design, development, and website fixes for small businesses, creators, and founders. Request a quote from Edna.",
   ...(process.env.VERCEL_ENV === "preview" ? { robots: { index: false, follow: false } } : {}),
-  metadataBase: new URL("https://chavacodes4u.com"),
-  openGraph: {
-    title: "ChavaCodes4U — Web Design & Development for Small Businesses",
-    description:
-      "Mobile-friendly websites, website fixes, and creative support with straightforward pricing.",
-    url: "https://chavacodes4u.com",
-  },
+  metadataBase: new URL(SITE_ORIGIN),
 };
 
 export default function RootLayout({

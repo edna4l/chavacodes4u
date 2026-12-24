@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { quoteHref } from "@/data/services";
 import WebPackages from "@/components/WebPackages";
 import ServiceFAQ from "@/components/ServiceFAQ";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/services", {
   title: "Services | chavacodes4u",
   description: "Website fixes, one-page sites, small business websites, and creative support with transparent starting prices.",
-};
+});
 
 const services = [
   {

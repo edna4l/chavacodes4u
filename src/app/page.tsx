@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { work } from "@/data/work";
@@ -5,6 +7,11 @@ import WebPackages from "@/components/WebPackages";
 import ProjectCard from "@/components/ProjectCard";
 import FounderProfile from "@/components/FounderProfile";
 import ServiceFAQ from "@/components/ServiceFAQ";
+
+export const metadata: Metadata = pageMetadata("/", {
+  title: "ChavaCodes4U — Web Design & Development for Small Businesses",
+  description: "Independent website design, development, and website fixes for small businesses, creators, and founders. Request a quote from Edna.",
+});
 
 const featured = work.filter((w) => w.featured && w.slug !== "got-junk-website");
 

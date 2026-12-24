@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import ProjectScreenshot from "@/components/ProjectScreenshot";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/work/got-junk-website", {
   title: "Got Junk | chavacodes4u",
   description:
     "A live local junk-removal business site rebuilt from static HTML into a full Next.js app with a working contact-form backend, SEO, and uptime monitoring.",
-};
+});
 
 const created = [
   "Rebuilt the site from static HTML/CSS/JS into a Next.js 16 app (App Router, TypeScript, Tailwind CSS v4)",

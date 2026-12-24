@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import ProjectScreenshot from "@/components/ProjectScreenshot";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/work/myformsvault", {
   title: "MyFormsVault | chavacodes4u",
   description: "Full-stack web app and Chrome extension for importing, organizing, and autofilling repeated forms.",
-};
+});
 
 const created = [
   "Full-stack web app built with Next.js, Supabase, and Prisma",

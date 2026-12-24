@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import FounderProfile from "@/components/FounderProfile";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/about", {
   title: "About | chavacodes4u",
   description: "Meet Edna, founder of ChavaCodes4U and independent website developer.",
-};
+});
 
 const credentials = [
   "Web development with React and Next.js",

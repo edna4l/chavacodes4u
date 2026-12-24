@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import ProjectScreenshot from "@/components/ProjectScreenshot";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/work/ai-prompt-samples", {
   title: "AI Prompt Samples | chavacodes4u",
   description: "AI image prompt examples showing the thinking behind the output.",
-};
+});
 
 const samples = [
   {
