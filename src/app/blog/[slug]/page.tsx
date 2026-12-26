@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAllPosts, getPost } from "@/lib/posts";
@@ -15,10 +16,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return {};
-  return {
+  return pageMetadata(`/blog/${encodeURIComponent(slug)}`, {
     title: `${post.title} | chavacodes4u`,
     description: post.excerpt,
-  };
+  });
 }
 
 export default async function BlogPost({

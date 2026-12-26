@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/work/landing-page-rewrite", {
   title: "Landing Page Rewrite Sample | chavacodes4u",
   description: "Before-and-after landing page copy rewrites showing how to turn weak messaging into something that converts.",
-};
+});
 
 const rewrites = [
   {

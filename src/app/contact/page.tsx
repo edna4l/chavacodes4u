@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { validService } from "@/data/services";
 import ContactForm from "@/components/ContactForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/contact", {
   title: "Contact | chavacodes4u",
   description: "Request a website or creative service quote from ChavaCodes4U.",
-};
+});
 
 const socials = [
   { label: "TikTok", href: "https://www.tiktok.com/@chavacodes4u" },

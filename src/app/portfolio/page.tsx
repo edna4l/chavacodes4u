@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import projects from "@/data/projects.json";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/portfolio", {
   title: "Portfolio | chavacodes4u",
   description: "A collection of projects I've built.",
-};
+});
 
 export default function Portfolio() {
   return (

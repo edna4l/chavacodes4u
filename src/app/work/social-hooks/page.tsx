@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/work/social-hooks", {
   title: "Social Media Hook Samples | chavacodes4u",
   description: "Short-form hook writing samples for animal rescues, lifestyle brands, and community platforms.",
-};
+});
 
 const hookSets = [
   {

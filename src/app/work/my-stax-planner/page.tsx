@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 import ProjectScreenshot from "@/components/ProjectScreenshot";
 
-export const metadata: Metadata = { title: "My Stax Planner | chavacodes4u", description: "An original offline-first digital planner, built by Edna and undergoing release candidate testing." };
+export const metadata: Metadata = pageMetadata("/work/my-stax-planner", { title: "My Stax Planner | chavacodes4u", description: "An original offline-first digital planner, built by Edna and undergoing release candidate testing." });
 
 type Screenshot = {
   file: string;

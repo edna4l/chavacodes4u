@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import ProjectScreenshot from "@/components/ProjectScreenshot";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/work/violets-and-vibes", {
   title: "Violets & Vibes | chavacodes4u",
   description: "Women-centered connection platform for friendship, dating, and community.",
-};
+});
 
 const created = [
   "Website concept, brand identity, and visual direction",

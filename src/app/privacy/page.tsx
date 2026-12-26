@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Website privacy | ChavaCodes4U", description: "How ChavaCodes4U handles inquiries and website activity." };
+export const metadata: Metadata = pageMetadata("/privacy", { title: "Website privacy | ChavaCodes4U", description: "How ChavaCodes4U handles inquiries and website activity." });
 
 export default function Privacy() {
   return <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">

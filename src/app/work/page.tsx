@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { work } from "@/data/work";
 import ProjectCard from "@/components/ProjectCard";
 
-export const metadata: Metadata = { title: "Work | chavacodes4u", description: "Website projects, founder products, and creative samples." };
+export const metadata: Metadata = pageMetadata("/work", { title: "Work | chavacodes4u", description: "Website projects, founder products, and creative samples." });
 
 export default function Work() {
   return (
