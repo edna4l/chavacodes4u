@@ -17,7 +17,7 @@ export const work: WorkItem[] = [
     title: "Got Junk",
     label: "Full-Stack Website · Next.js Development · SEO · Backend Integration",
     summary:
-      "A live local junk-removal business site rebuilt from static HTML into a full Next.js app with a working contact-form backend, SEO, and uptime monitoring.",
+      "Custom Next.js website for a local junk-removal business, launched in approximately 12 hours of development after design approval, with a working contact form and SEO.",
     featured: true,
     tags: ["Next.js", "Full-Stack Development", "SEO", "Deployment"],
   },
