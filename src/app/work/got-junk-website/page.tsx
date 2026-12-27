@@ -6,11 +6,11 @@ import CaseStudyLayout from "@/components/CaseStudyLayout";
 export const metadata: Metadata = pageMetadata("/work/got-junk-website", {
   title: "Got Junk | chavacodes4u",
   description:
-    "A live local junk-removal business site rebuilt from static HTML into a full Next.js app with a working contact-form backend, SEO, and uptime monitoring.",
+    "Custom Next.js website for a California junk-removal business, built from scratch and launched in approximately 12 hours of development after design approval.",
 });
 
 const created = [
-  "Rebuilt the site from static HTML/CSS/JS into a Next.js 16 app (App Router, TypeScript, Tailwind CSS v4)",
+  "Designed and developed a custom Next.js 16 app from scratch (App Router, TypeScript, Tailwind CSS v4)",
   "Built a dual-channel contact form backend (email via Resend, SMS via Twilio) with honest failure reporting instead of a false success message",
   "Diagnosed and fixed a production bug where the hero text was permanently clipped on narrower phones",
   "Added LocalBusiness + FAQPage schema.org markup, robots.txt, and a sitemap for search visibility",
@@ -20,6 +20,7 @@ const created = [
 ];
 
 const tools = [
+  "Visual Studio Code",
   "Next.js / React",
   "TypeScript",
   "Tailwind CSS",
@@ -34,13 +35,13 @@ const proofCards = [
   {
     image: "/work/got-junk-hero.png",
     label: "Homepage / Hero",
-    text: "Rebuilt the hero section with a real conversion-focused layout — call and text CTAs, trust badges, and a headline that survived a full responsive audit down to 320px-wide phones.",
+    text: "Designed a conversion-focused hero with call and text CTAs and trust badges, then refined the layout through responsive testing down to 320px-wide phones.",
     skills: ["Next.js", "Responsive design", "Conversion copy"],
   },
   {
     image: "/work/got-junk-services.png",
     label: "Services Grid",
-    text: "A six-service grid with real job photos, replacing a flat list from the old static site with something that actually shows the work.",
+    text: "A six-service grid using real job photos to showcase the business’s services and help customers understand the work.",
     skills: ["Component design", "Content structure"],
   },
   {
@@ -62,34 +63,51 @@ export default function GotJunkWebsite() {
     <CaseStudyLayout
       title="Got Junk"
       label="Full-Stack Website · Next.js Development · SEO · Backend Integration"
-      summary="A live junk-removal business in California's Central Valley — rebuilt from a static site into a full Next.js app with a real working backend."
+      summary="A custom full-stack website for a California Central Valley junk-removal business, designed around the client’s existing brand and built from scratch."
       liveUrl="https://www.gotjunkwehaul.com"
     >
-      {/* Problem */}
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-gray-900">The Problem</h2>
-        <p className="text-gray-600 leading-relaxed">
-          The business had a static HTML site with no real way to capture leads — no working
-          contact form, no SEO structure, and no way to know if something broke. For a local
-          service business, that means missed calls and quote requests that just silently
-          disappear.
+      <section className="space-y-4" aria-labelledby="project-delivery">
+        <h2 id="project-delivery" className="text-xl font-bold text-gray-900">Project Delivery</h2>
+        <dl className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl border border-indigo-100 bg-indigo-50 p-5">
+            <dt className="text-sm font-medium text-indigo-700">Development to initial live launch</dt>
+            <dd className="mt-2 text-3xl font-bold text-indigo-950">~12 hours</dd>
+          </div>
+          <div className="rounded-2xl border border-indigo-100 bg-indigo-50 p-5">
+            <dt className="text-sm font-medium text-indigo-700">Final launch adjustments</dt>
+            <dd className="mt-2 text-3xl font-bold text-indigo-950">Following day</dd>
+          </div>
+        </dl>
+        <p className="text-sm text-gray-600 leading-relaxed">
+          Development time is measured from client design approval to the initial launch.
+          This is a project-specific achievement, not a guaranteed turnaround for every website.
         </p>
       </section>
 
-      {/* Goal */}
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-gray-900">The Goal</h2>
         <p className="text-gray-600 leading-relaxed">
-          Rebuild the site as a real, maintainable Next.js app with a contact form that
-          actually delivers requests to the business owner, search-engine-friendly structure,
-          and a way to know immediately if the form ever stops working — without the owner
-          having to test it manually.
+          Create a professional website that reflects the client’s existing brand, showcases
+          real services and job photos, and makes it easy for local customers to request
+          estimates. The site also needed a maintainable technical foundation for SEO and
+          reliable contact handling.
         </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-gray-900">My Approach</h2>
+        <ol className="list-decimal pl-5 space-y-2.5 text-gray-600 leading-relaxed">
+          <li>Reviewed the client’s social media, brand colors, photographs, and services.</li>
+          <li>Created an initial design draft and confirmed the direction with the client.</li>
+          <li>Developed the approved website from scratch in Visual Studio Code using Next.js.</li>
+          <li>Launched the initial site in approximately 12 hours of development and completed the final launch adjustments the following day.</li>
+        </ol>
       </section>
 
       {/* What I created */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-gray-900">What I Created</h2>
+        <p className="text-gray-600 leading-relaxed">The technical work below includes the original build and subsequent production improvements.</p>
         <ul className="space-y-2.5">
           {created.map((item) => (
             <li key={item} className="flex items-start gap-3 text-gray-600">
@@ -104,7 +122,7 @@ export default function GotJunkWebsite() {
       <section className="space-y-6">
         <h2 className="text-xl font-bold text-gray-900">What I Built</h2>
         <p className="text-gray-600 leading-relaxed">
-          Got Junk is a live, in-production site handling real customer requests today — not a
+          Got Junk is a live production website built to receive customer inquiries — not a
           concept or a mockup. These are actual screenshots of the deployed site.
         </p>
         <div className="grid sm:grid-cols-2 gap-6 items-start">

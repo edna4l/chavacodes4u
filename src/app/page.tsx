@@ -61,7 +61,7 @@ export default function Home() {
           <div className="space-y-5">
             <p className="text-sm font-semibold text-indigo-700">Featured case study</p>
             <h2 className="text-3xl font-bold tracking-tight text-slate-950">Built for a real local business.</h2>
-            <p className="leading-relaxed text-slate-600">Got Junk is a local junk-removal website I rebuilt into a Next.js application with a working contact-form backend, search metadata, and uptime monitoring.</p>
+            <p className="leading-relaxed text-slate-600">I designed and built Got Junk’s custom Next.js website from scratch, launching it in approximately 12 hours of development after the client approved the design. The live site features a working contact-form backend, SEO, and uptime monitoring.</p>
             <Link href="/work/got-junk-website" className="inline-block font-semibold text-indigo-700 hover:underline">Explore the Got Junk project →</Link>
           </div>
         </section>
