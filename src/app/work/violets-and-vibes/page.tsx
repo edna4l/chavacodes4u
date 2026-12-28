@@ -3,90 +3,91 @@ import { pageMetadata } from "@/lib/seo";
 import ProjectScreenshot from "@/components/ProjectScreenshot";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 
+const liveUrl = "https://www.violetsandvibes.com/";
+const demoUrl = "https://www.violetsandvibes.com/demo/";
+
 export const metadata: Metadata = pageMetadata("/work/violets-and-vibes", {
   title: "Violets & Vibes | chavacodes4u",
-  description: "Women-centered connection platform for friendship, dating, and community.",
+  description: "Founder-built inclusive social and dating web application, with profile discovery, messaging, community events, a vertical media feed, and a public interactive demo.",
 });
 
 const created = [
-  "Website concept, brand identity, and visual direction",
-  "Brand messaging and positioning strategy",
-  "Social content ideas and launch hooks",
-  "AI visual concepts for brand imagery",
-  "Community feature planning and user flow",
-  "Waitlist launch strategy and email flow",
-  "Safety-first positioning and audience research",
+  "Custom responsive branding, celestial portrait artwork, and botanical visual identity",
+  "Profile discovery, connection preferences, fictional member previews, and the Violets connection workspace",
+  "Vertical scrolling Vibes media feed with motion and photo posts, sample likes, chat and sharing controls",
+  "Sample post composer, messaging flows, community discussions, events, notifications, and profile customization",
+  "Supabase-backed member architecture and authentication for the private experience",
+  "Standalone interactive public demo that works without a member account or the private database",
 ];
 
 const tools = [
-  "AI prompting",
-  "Website planning",
-  "Product strategy",
-  "Copywriting",
-  "User experience thinking",
-  "Social media content",
-  "Visual direction",
+  "React",
+  "TypeScript",
+  "Vite",
+  "Tailwind CSS",
+  "Supabase",
+  "HTML / CSS / JavaScript",
+  "Visual Studio Code",
+  "GitHub",
+  "Responsive UX/UI",
 ];
 
 const proofCards = [
-  {
-    image: "/work/violets-and-vibes-homepage.png",
-    label: "Homepage / Brand Positioning",
-    text: "Designed the first impression of the brand with soft, inclusive messaging around safer connection, friendship, dating, and community.",
-    skills: ["Website planning", "Brand messaging", "Copywriting"],
-  },
-  {
-    image: "/work/violets-and-vibes-waitlist.png",
-    label: "Signup / Early Access Flow",
-    text: "Created a clear path for early users to enter the community, with copy focused on trust, belonging, and low-pressure connection.",
-    skills: ["User flow", "Launch strategy", "Conversion copy"],
-  },
-  {
-    image: "/work/violets-and-vibes-app-ui.png",
-    label: "Community Feature Design",
-    text: "Built and planned product areas for profiles, social discovery, chats, alerts, and connection-based community interactions.",
-    skills: ["UX thinking", "Product strategy", "Feature planning"],
-  },
-  {
-    image: "/work/violets-and-vibes-brand-kit.png",
-    label: "AI Visual Direction / Launch Content",
-    text: "Created AI-assisted visual concepts and social content ideas to communicate the emotional purpose of the brand before launch.",
-    skills: ["AI prompting", "Visual direction", "Social media content"],
-  },
+  { image: "member-access.jpg", label: "Member access", text: "A redesigned access screen with softened floral edges, a cohesive dark palette, and a clear public demo option." },
+  { image: "discover.jpg", label: "Profile discovery", text: "Browse fictional profiles and connection preferences in the interactive discovery workspace." },
+  { image: "profile-preview.jpg", label: "Member profile preview", text: "Explore a sample profile, interests, conversation prompts, and a simulated connection action." },
+  { image: "connections.jpg", label: "Violets connections", text: "A fictional connection workspace with matches and access to sample conversations." },
+  { image: "vibes-feed.jpg", label: "Vertical Vibes media feed", text: "Swipe or scroll through sample motion clips and photo posts, with simulated engagement controls." },
+  { image: "add-vibe.jpg", label: "Post composer", text: "Choose sample media and enter a caption to create a temporary fictional post." },
+  { image: "chat.jpg", label: "Messaging", text: "A sample conversation flow that does not send real messages." },
+  { image: "social-events.jpg", label: "Community and events", text: "Explore fictional discussions and try a sample event RSVP without making a real reservation." },
+  { image: "alerts.jpg", label: "Activity and notifications", text: "Local demo alerts illustrate feedback from the fictional interactions." },
 ];
 
 export default function VioletsAndVibes() {
   return (
     <CaseStudyLayout
-      title="Violets & Vibes"
-      label="Founder Project · Website · Brand Strategy · AI Content"
-      summary="A women-centered connection platform built for friendship, dating, community, and safer connection."
-      liveUrl="https://violetsandvibes.com"
+      title="Violets &amp; Vibes"
+      label="Founder Project · Full-Stack Social Application · Product Design"
+      summary="An inclusive, women-centered social and dating web application that I envisioned, designed, and developed to support friendship, dating, and meaningful community connection."
+      liveUrl={liveUrl}
+      demoUrl={demoUrl}
     >
-      {/* Problem */}
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-gray-900">The Problem</h2>
-        <p className="text-gray-600 leading-relaxed">
-          Many social and dating platforms feel overwhelming, unsafe, or too focused on
-          swiping instead of real connection. Women and gender-expansive users often report
-          feeling unseen, unheard, or unsafe on existing platforms — and there&apos;s very
-          little designed with them as the primary audience.
+      <section className="rounded-3xl border border-indigo-100 bg-indigo-50 p-6 sm:p-8 space-y-4">
+        <p className="text-sm font-semibold text-indigo-700">Interactive public demo · No login required</p>
+        <h2 className="text-2xl font-bold text-slate-950">Find your people. Feel the vibe.</h2>
+        <p className="text-slate-600 leading-relaxed">
+          Try profile discovery, connections, messaging, community events, and the vertical
+          Vibes media feed without creating an account. All profiles, conversations, and
+          events in the public demo are fictional; interactions stay in the current tab
+          until reset or refresh. No real member records or private messages are accessed.
+        </p>
+        <p className="text-sm text-slate-700 leading-relaxed">
+          The live website and public demo are available. Private member sign-in, registration,
+          and password recovery are temporarily paused while backend services are unavailable.
         </p>
       </section>
 
-      {/* Goal */}
+      <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <ProjectScreenshot src="/work/violets-and-vibes/homepage.jpg" alt="Violets & Vibes homepage with celestial portrait, violet botanicals, and public demo button" wide />
+        <figcaption className="p-4 sm:p-5 space-y-1">
+          <h2 className="font-bold text-slate-950">Custom botanical and celestial branding</h2>
+          <p className="text-sm text-slate-600 leading-relaxed">The updated public homepage brings together illuminated artwork, violet florals, blended edge patterns, and a consistent visual identity.</p>
+        </figcaption>
+      </figure>
+
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-gray-900">The Goal</h2>
         <p className="text-gray-600 leading-relaxed">
-          Create a softer, safer, more inclusive experience where women-centered users can
-          connect for friendship, dating, support, and community — without the pressure,
-          noise, or discomfort of traditional apps.
+          I wanted to create a more intentional, welcoming space for women, inclusive of transgender
+          women and non-binary people who align with a women-centered community. Friendship,
+          dating, and community are all part of the experience, with safety-first design as a goal.
         </p>
       </section>
 
-      {/* What I created */}
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-gray-900">What I Created</h2>
+        <h2 className="text-xl font-bold text-gray-900">What I Built</h2>
+        <p className="text-gray-600 leading-relaxed">As independent founder and designer/developer, I took the original product concept through branding, UI/UX, development, backend integration, and deployment.</p>
         <ul className="space-y-2.5">
           {created.map((item) => (
             <li key={item} className="flex items-start gap-3 text-gray-600">
@@ -97,92 +98,49 @@ export default function VioletsAndVibes() {
         </ul>
       </section>
 
-      {/* Project Proof */}
       <section className="space-y-6">
-        <h2 className="text-xl font-bold text-gray-900">What I Built</h2>
+        <h2 className="text-xl font-bold text-gray-900">Product Features &amp; Interactive Workflows</h2>
         <p className="text-gray-600 leading-relaxed">
-          Violets &amp; Vibes is a founder-built community platform designed to help
-          women-centered users connect through friendship, dating, social posts, chats,
-          and safer community features. This project shows my ability to move from idea
-          to product structure, brand messaging, AI-assisted visuals, and launch content.
+          These are actual captures of the redesigned public pages and fictional demo,
+          not product mockups. Select any screenshot to enlarge it.
         </p>
         <div className="grid sm:grid-cols-2 gap-6 items-start">
           {proofCards.map((card) => (
-            <div
-              key={card.label}
-              className="rounded-2xl border border-gray-100 overflow-hidden hover:border-indigo-200 hover:shadow-sm transition-all"
-            >
-              <ProjectScreenshot src={card.image} alt={card.label} />
-              <div className="p-5 space-y-3">
-                <p className="text-xs font-semibold tracking-widest text-indigo-500 uppercase">
-                  {card.label}
-                </p>
+            <figure key={card.label} className="rounded-2xl border border-gray-100 overflow-hidden hover:border-indigo-200 hover:shadow-sm transition-all">
+              <ProjectScreenshot src={`/work/violets-and-vibes/${card.image}`} alt={card.label} />
+              <figcaption className="p-5 space-y-2">
+                <h3 className="font-bold text-slate-950">{card.label}</h3>
                 <p className="text-sm text-gray-600 leading-relaxed">{card.text}</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {card.skills.map((s) => (
-                    <span
-                      key={s}
-                      className="text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 font-medium"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </section>
 
-      {/* Tools */}
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-gray-900">Tools & Skills</h2>
+        <h2 className="text-xl font-bold text-gray-900">Tools &amp; Skills</h2>
         <div className="flex flex-wrap gap-2">
-          {tools.map((t) => (
-            <span
-              key={t}
-              className="px-3 py-1 text-sm rounded-full bg-indigo-50 text-indigo-700 font-medium"
-            >
-              {t}
-            </span>
+          {tools.map((tool) => (
+            <span key={tool} className="px-3 py-1 text-sm rounded-full bg-indigo-50 text-indigo-700 font-medium">{tool}</span>
           ))}
         </div>
       </section>
 
-      {/* Learned */}
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-gray-900">What I Learned</h2>
+        <h2 className="text-xl font-bold text-gray-900">What This Project Shows</h2>
         <p className="text-gray-600 leading-relaxed">
-          This project taught me how to turn a broad idea into a real product experience.
-          I learned how to think through audience needs, safety features, onboarding, page
-          structure, social content, and brand positioning. I also learned that building the
-          product is only one part of the work — explaining the value clearly is just as
-          important.
+          Violets &amp; Vibes demonstrates my ability to turn an original product idea into a
+          deployed interactive application, create a cohesive design system, build complex
+          user workflows, and adapt the public experience when a backend dependency is unavailable.
         </p>
       </section>
 
-      {/* Improve */}
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-gray-900">What I Would Improve Next</h2>
-        <p className="text-gray-600 leading-relaxed">
-          Next, I would test the site with a small group of target users, simplify the
-          signup flow, strengthen the first-week onboarding experience, and create clearer
-          calls to action for joining the waitlist or community.
-        </p>
-      </section>
-
-      {/* Why This Project Matters */}
       <section className="space-y-3 pb-4">
-        <h2 className="text-xl font-bold text-gray-900">Why This Project Matters</h2>
-        <div className="pl-5 border-l-4 border-indigo-200">
-          <p className="text-gray-600 leading-relaxed">
-            Violets &amp; Vibes shows that I can take an idea from concept to something real:
-            a working brand, product direction, website experience, social content strategy,
-            and community-focused launch plan. It also reflects the kind of work I want to
-            do for others — helping people turn meaningful ideas into clear digital
-            experiences.
-          </p>
-        </div>
+        <h2 className="text-xl font-bold text-gray-900">What&apos;s Next</h2>
+        <p className="text-gray-600 leading-relaxed">
+          Restore and verify authenticated member services when the backend is available,
+          continue accessibility and device testing, and gather feedback from the intended community.
+        </p>
       </section>
     </CaseStudyLayout>
   );

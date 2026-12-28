@@ -3,61 +3,95 @@ import { pageMetadata } from "@/lib/seo";
 import ProjectScreenshot from "@/components/ProjectScreenshot";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 
+const liveUrl = "https://www.myformsvault.com";
+const demoUrl = "https://www.myformsvault.com/demo";
+
 export const metadata: Metadata = pageMetadata("/work/myformsvault", {
   title: "MyFormsVault | chavacodes4u",
-  description: "Full-stack web app and Chrome extension for importing, organizing, and autofilling repeated forms.",
+  description: "Full-stack web app and Chrome extension for importing, organizing, and autofilling repeated forms. Explore a standalone public demo without signing in.",
 });
 
 const created = [
-  "Full-stack web app built with Next.js, Supabase, and Prisma",
-  "Chrome extension with household-aware autofill",
-  "Landing page copy, positioning, and visual design",
-  "OCR-backed form import pipeline",
-  "API key system for secure extension authentication",
-  "Household vault for storing reusable family data",
+  "Next.js web application with Supabase authentication, database integration, and Prisma",
+  "Reusable household vault with templates and family profiles",
+  "OCR-backed form import and a field-mapping workflow",
+  "Chrome extension with household-aware autofill and API-key authentication",
+  "Responsive landing page, product messaging, and workflow-based interface",
+  "Standalone no-login demo with sample templates, fictional profiles, and temporary drafts",
 ];
 
 const tools = [
   "Next.js / React",
-  "Supabase (auth + database)",
+  "TypeScript",
+  "Supabase",
   "Prisma ORM",
   "Chrome Extension (MV3)",
-  "TypeScript",
-  "Vercel deployment",
-  "Copywriting & product messaging",
+  "Vercel",
+  "Responsive UI/UX",
+  "Workflow automation",
+];
+
+const proof = [
+  {
+    image: "/work/myformsvault/landing.jpg",
+    title: "Product landing page",
+    text: "Clear product messaging and a responsive visual identity for reusable forms and household workflows.",
+    portrait: false,
+  },
+  {
+    image: "/work/myformsvault/templates.jpg",
+    title: "Reusable templates",
+    text: "Template-led workflows for school, medical, household, and intake forms.",
+    portrait: false,
+  },
+  {
+    image: "/work/myformsvault/mobile-autofill.webp",
+    title: "Mobile autofill demonstration",
+    text: "A real mobile capture of the public demo, using a fictional household profile to fill a sample form.",
+    portrait: true,
+  },
 ];
 
 export default function MyFormsVault() {
   return (
     <CaseStudyLayout
       title="MyFormsVault"
-      label="Full-Stack App · Chrome Extension · Landing Page"
-      summary="A live web app and Chrome extension for importing, organizing, and autofilling repeated forms — built with Next.js, Supabase, and a household vault for reusable family data."
-      liveUrl="https://www.myformsvault.com"
+      label="Founder Project · Full-Stack App · Chrome Extension · Workflow Automation"
+      summary="A web app and browser extension designed to make repeated paperwork less repetitive, with reusable household profiles, customizable forms, and a public demo anyone can explore."
+      liveUrl={liveUrl}
+      demoUrl={demoUrl}
     >
-      {/* Problem */}
+      <section className="rounded-3xl border border-indigo-100 bg-indigo-50 p-6 sm:p-8 space-y-4">
+        <p className="text-sm font-semibold text-indigo-700">Interactive public demo · No login required</p>
+        <h2 className="text-2xl font-bold text-slate-950">From reusable information to a filled form.</h2>
+        <p className="text-slate-600 leading-relaxed">
+          Try sample templates, explore fictional household profiles, map a sample form,
+          fill form fields, and save a temporary draft. Demo changes remain in the current
+          browser tab until refresh or reset. No real records, uploads, or live submissions are involved.
+        </p>
+        <p className="text-sm text-slate-700 leading-relaxed">
+          Sign-in is reserved for authorized private workspace access. The public demo does not
+          bypass authentication or connect to private household records.
+        </p>
+      </section>
+
+      <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <ProjectScreenshot src="/work/myformsvault/demo-dashboard.webp" alt="MyFormsVault public demo dashboard with reusable templates, sample profiles, and temporary drafts" wide />
+        <figcaption className="p-4 sm:p-5 space-y-1">
+          <h2 className="font-bold text-slate-950">Public demo dashboard</h2>
+          <p className="text-sm text-slate-600 leading-relaxed">A standalone workspace that lets visitors explore the product without creating an account.</p>
+        </figcaption>
+      </figure>
+
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-gray-900">The Problem</h2>
         <p className="text-gray-600 leading-relaxed">
-          Families, school offices, and care teams fill out the same forms over and over —
-          name, address, medical details, emergency contacts — every season, every year.
-          There was no good way to import outside forms, store reusable household records,
-          and autofill the next one without starting from scratch every time.
+          Families, school offices, and care teams repeatedly enter the same details on forms.
+          I wanted to make that process more manageable using reusable information and a clear,
+          consistent workflow rather than starting over every time.
         </p>
       </section>
 
-      {/* Goal */}
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-gray-900">The Goal</h2>
-        <p className="text-gray-600 leading-relaxed">
-          Build a live product that lets users import any form, store reusable household
-          profiles in a family vault, publish public forms with household-aware autofill,
-          and extend that workflow into the browser through a Chrome extension — all from
-          one dashboard.
-        </p>
-      </section>
-
-      {/* What I created */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-gray-900">What I Built</h2>
         <ul className="space-y-2.5">
@@ -70,53 +104,46 @@ export default function MyFormsVault() {
         </ul>
       </section>
 
-      {/* Screenshots */}
-      <section className="space-y-4">
-        <h2 className="text-xl font-bold text-gray-900">Screenshots</h2>
-        <div className="rounded-2xl overflow-hidden border border-indigo-100"><ProjectScreenshot src="/work/myformsvault-landing.png" alt="MyFormsVault landing page" wide /></div>
-        <p className="text-sm text-slate-600">MyFormsVault landing page.</p>
-      </section>
-
-      {/* Tools */}
-      <section className="space-y-4">
-        <h2 className="text-xl font-bold text-gray-900">Tools & Skills</h2>
-        <div className="flex flex-wrap gap-2">
-          {tools.map((t) => (
-            <span
-              key={t}
-              className="px-3 py-1 text-sm rounded-full bg-indigo-50 text-indigo-700 font-medium"
-            >
-              {t}
-            </span>
+      <section className="space-y-5">
+        <h2 className="text-xl font-bold text-gray-900">Product Features &amp; Responsive Design</h2>
+        <p className="text-slate-600 leading-relaxed">Actual product captures showing the desktop experience and the interactive mobile demo. Select an image to enlarge it.</p>
+        <div className="grid gap-5 sm:grid-cols-2 items-start">
+          {proof.map((shot) => (
+            <figure key={shot.title} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <ProjectScreenshot src={shot.image} alt={shot.title} portrait={shot.portrait} />
+              <figcaption className="space-y-1 p-4 sm:p-5">
+                <h3 className="font-bold text-slate-950">{shot.title}</h3>
+                <p className="text-sm leading-relaxed text-slate-600">{shot.text}</p>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </section>
 
-      {/* Label */}
-      <div className="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
-        Live Product
-      </div>
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold text-gray-900">Tools &amp; Skills</h2>
+        <div className="flex flex-wrap gap-2">
+          {tools.map((t) => (
+            <span key={t} className="px-3 py-1 text-sm rounded-full bg-indigo-50 text-indigo-700 font-medium">{t}</span>
+          ))}
+        </div>
+      </section>
 
-      {/* Learned */}
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-gray-900">What I Learned</h2>
+        <h2 className="text-xl font-bold text-gray-900">Project Status</h2>
         <p className="text-gray-600 leading-relaxed">
-          This project taught me how to ship a real product end-to-end — from database
-          design and server-side auth to Chrome extension APIs and live deployment on
-          Vercel. I learned how to navigate real technical constraints like DNS resolution
-          differences between local and production, Supabase schema permissions, and
-          building a secure API key system from scratch.
+          The public landing page and interactive demo are available to explore. Features that
+          work with real records, OCR uploads, publishing, or extension credentials remain
+          part of the authenticated private workspace; they are not included in the public demo.
         </p>
       </section>
 
-      {/* What I'd improve */}
       <section className="space-y-3 pb-4">
-        <h2 className="text-xl font-bold text-gray-900">What I Would Improve Next</h2>
+        <h2 className="text-xl font-bold text-gray-900">What This Project Shows</h2>
         <p className="text-gray-600 leading-relaxed">
-          Next, I would add end-to-end autofill testing with real school and clinic forms,
-          build out the submission review dashboard, and expand the template library with
-          more pre-built household and care workflows. Publishing to the Chrome Web Store
-          is also on the roadmap.
+          MyFormsVault demonstrates my ability to design a full-stack product around a real
+          workflow, integrate browser extension and backend functionality, and create a
+          useful public experience without exposing private user information.
         </p>
       </section>
     </CaseStudyLayout>

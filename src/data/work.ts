@@ -23,23 +23,23 @@ export const work: WorkItem[] = [
   },
   {
     slug: "violets-and-vibes",
-    image: "/work/violets-and-vibes-homepage.png", imageAlt: "Violets & Vibes homepage", status: "Founder project",
+    image: "/work/violets-and-vibes/homepage.jpg", imageAlt: "Violets & Vibes celestial botanical homepage", status: "Interactive public demo",
     title: "Violets & Vibes",
-    label: "Founder Project · Website · Brand Strategy · AI Content",
+    label: "Founder Project · Full-Stack Social Application · Product Design",
     summary:
-      "Women-centered connection platform for friendship, dating, and community.",
+      "An inclusive women-centered social and dating web app with profile discovery, messaging, events, a vertical media feed, and a no-login public demo.",
     featured: true,
-    tags: ["Brand Strategy", "Website", "AI Content", "Product"],
+    tags: ["React", "TypeScript", "Supabase", "Product Design"],
   },
   {
     slug: "myformsvault",
-    image: "/work/myformsvault-landing.png", imageAlt: "MyFormsVault landing page", status: "Founder project",
+    image: "/work/myformsvault/demo-dashboard.webp", imageAlt: "MyFormsVault no-login demo dashboard", status: "Interactive public demo",
     title: "MyFormsVault",
-    label: "Chrome Extension · Product Concept · Landing Page Copy",
+    label: "Full-Stack App · Chrome Extension · Workflow Automation",
     summary:
-      "Web app and browser extension designed to make repeated form filling easier.",
+      "Full-stack form workflow app and Chrome extension with reusable household profiles, templates, autofill, form import, and a no-login public demo.",
     featured: true,
-    tags: ["Product Concept", "Copywriting", "Chrome Extension"],
+    tags: ["Next.js", "Supabase", "Chrome Extension", "Workflow Automation"],
   },
   {
     slug: "my-stax-planner",

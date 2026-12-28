@@ -5,6 +5,7 @@ interface Props {
   label: string;
   summary: string;
   liveUrl?: string;
+  demoUrl?: string;
   children: React.ReactNode;
 }
 
@@ -13,6 +14,7 @@ export default function CaseStudyLayout({
   label,
   summary,
   liveUrl,
+  demoUrl,
   children,
 }: Props) {
   return (
@@ -32,15 +34,29 @@ export default function CaseStudyLayout({
           {title}
         </h1>
         <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-2xl">{summary}</p>
-        {liveUrl && (
-          <a
-            href={liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex text-sm font-semibold text-indigo-700 hover:text-indigo-900 transition-colors"
-          >
-            View live site →
-          </a>
+        {(demoUrl || liveUrl) && (
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            {demoUrl && (
+              <a
+                href={demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex rounded-xl bg-indigo-700 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
+              >
+                Explore interactive demo →
+              </a>
+            )}
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={demoUrl ? "inline-flex rounded-xl border border-indigo-200 px-5 py-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-50" : "inline-flex text-sm font-semibold text-indigo-700 hover:text-indigo-900 transition-colors"}
+              >
+                View live site →
+              </a>
+            )}
+          </div>
         )}
       </div>
 
