@@ -1,26 +1,62 @@
 [
   {
+    "slug": "got-junk-website",
+    "name": "Got Junk",
+    "description": "Custom Next.js local business website launched in approximately 12 hours after design approval, with contact handling and SEO.",
+    "tags": [
+      "Next.js",
+      "Full-stack development",
+      "SEO"
+    ],
+    "url": "/work/got-junk-website",
+    "featured": true
+  },
+  {
+    "slug": "my-stax-planner",
+    "name": "My Stax Planner",
+    "description": "An offline-first, customizable productivity app with reusable cards, Creative Studio, and local recovery. Private release candidate.",
+    "tags": [
+      "React",
+      "PWA",
+      "Offline-first"
+    ],
+    "url": "/work/my-stax-planner",
+    "featured": true
+  },
+  {
+    "slug": "myformsvault",
+    "name": "MyFormsVault",
+    "description": "Full-stack form automation web app and Chrome extension, with an interactive no-login demo.",
+    "tags": [
+      "Next.js",
+      "Supabase",
+      "Chrome Extension"
+    ],
+    "url": "/work/myformsvault",
+    "featured": true
+  },
+  {
     "slug": "violets-and-vibes",
     "name": "Violets & Vibes",
-    "description": "A waitlist-driven lifestyle brand with animated UI, share mechanics, and email confirmations via Supabase Edge Functions.",
-    "tags": ["Next.js", "Supabase", "Tailwind CSS", "TypeScript"],
-    "url": "https://violetsandvibes.com",
+    "description": "Inclusive full-stack social and dating application with discovery, messaging, events, vertical media feed, and an interactive no-login demo.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Supabase"
+    ],
+    "url": "/work/violets-and-vibes",
     "featured": true
   },
   {
     "slug": "chavacodes4u",
-    "name": "chavacodes4u.com",
+    "name": "ChavaCodes4U",
     "description": "My personal portfolio and blog — built with Next.js, Tailwind CSS, and deployed on Vercel.",
-    "tags": ["Next.js", "Tailwind CSS", "TypeScript"],
-    "url": "https://www.chavacodes4u.com/",
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "url": "/",
     "featured": true
-  },
-  {
-    "slug": "project-three",
-    "name": "Coming Soon",
-    "description": "Something new is in the works. Stay tuned.",
-    "tags": ["React", "TypeScript"],
-    "url": "#",
-    "featured": false
   }
 ]

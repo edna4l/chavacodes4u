@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import projects from "@/data/projects.json";
 
@@ -16,11 +17,9 @@ export default function Portfolio() {
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((p) => (
-          <a
+          <Link
             key={p.slug}
             href={p.url}
-            target={p.url !== "#" ? "_blank" : undefined}
-            rel="noopener noreferrer"
             className="group block p-6 rounded-2xl border border-gray-100 hover:border-indigo-200 hover:shadow-sm transition-all"
           >
             <h2 className="font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors mb-2">
@@ -37,7 +36,7 @@ export default function Portfolio() {
                 </span>
               ))}
             </div>
-          </a>
+          </Link>
         ))}
       </div>
     </div>
