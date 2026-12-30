@@ -48,6 +48,18 @@
     "featured": true
   },
   {
+    "slug": "the-last-memory",
+    "name": "The Last Memory",
+    "description": "A completed original AI-assisted science-fiction short film, from storyboarding to creative direction and post-production.",
+    "tags": [
+      "AI Filmmaking",
+      "Creative Direction",
+      "Video Editing"
+    ],
+    "url": "/work/the-last-memory",
+    "featured": true
+  },
+  {
     "slug": "chavacodes4u",
     "name": "ChavaCodes4U",
     "description": "My personal portfolio and blog — built with Next.js, Tailwind CSS, and deployed on Vercel.",

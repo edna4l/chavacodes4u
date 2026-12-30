@@ -6,11 +6,11 @@ import { publicPages } from "../src/lib/public-pages.ts";
 
 const source = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("all 13 canonical sitemap URLs use the same www origin and are distinct", () => {
+test("all 14 canonical sitemap URLs use the same www origin and are distinct", () => {
   assert.equal(SITE_ORIGIN, "https://www.chavacodes4u.com");
-  assert.equal(publicPages.length, 13);
+  assert.equal(publicPages.length, 14);
   const urls = publicPages.map(canonicalUrl);
-  assert.equal(new Set(urls).size, 13);
+  assert.equal(new Set(urls).size, 14);
   for (const [i, url] of urls.entries()) {
     assert.equal(new URL(url).origin, SITE_ORIGIN);
     assert.equal(new URL(url).pathname, publicPages[i]);

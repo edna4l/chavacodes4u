@@ -51,6 +51,17 @@ export const work: WorkItem[] = [
     tags: ["React", "PWA", "Offline-first", "Device testing"],
   },
   {
+    slug: "the-last-memory",
+    title: "The Last Memory",
+    label: "Independent Creative Project · AI-Assisted Filmmaking",
+    summary: "A completed 3-minute science-fiction short film exploring memory, loss, and human connection, from original storyboard to cinematic post-production.",
+    featured: true,
+    image: "/work/the-last-memory/cover.jpg",
+    imageAlt: "The Last Memory film artwork featuring Maya and Daniel Reyes",
+    status: "Completed short film",
+    tags: ["AI Filmmaking", "Creative Direction", "Video Editing"],
+  },
+  {
     slug: "ai-prompt-samples",
     image: "/work/image-prompt-samples.png", imageAlt: "AI-generated visual prompt examples", status: "Creative samples",
     title: "AI Content & Visual Prompt Samples",
